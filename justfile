@@ -10,4 +10,7 @@ sync:
     uv sync --all-extras
 
 run:
-    uv run book-sync
+    uv run calendar-sync
+
+test:
+    uv run pytest

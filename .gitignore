@@ -9,6 +9,11 @@ wheels/
 # Virtual environments
 .venv
 
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
 # Misc
 .env
 state.json

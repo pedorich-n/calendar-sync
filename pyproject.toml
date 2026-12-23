@@ -1,0 +1,39 @@
+[project]
+name = "calendar-sync"
+version = "0.1.0"
+description = "One-way, append-only sync from iCalendar feeds into CalDAV collections"
+requires-python = ">=3.13"
+dependencies = [
+    "icalendar>=6.3.1",
+    "pydantic>=2.12.5",
+    "requests>=2.32.5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+    "ruff>=0.14.10",
+    "types-requests>=2.32.4.20260107",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calendar_sync"]
+
+[project.scripts]
+calendar-sync = "calendar_sync.cli:main"
+
+[tool.ruff]
+src = ["src", "tests"]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests"]
+testpaths = ["tests"]
