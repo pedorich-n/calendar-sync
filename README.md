@@ -1,15 +1,12 @@
 # calendar-sync
 
-One-way, append-only synchronization from iCalendar (`.ics`) feeds into
-CalDAV collections (designed against Radicale).
+One-way, append-only synchronization from iCalendar (`.ics`) feeds into CalDAV collections (designed against Radicale).
 
 - **Append-only, never delete**: events that disappear from a feed stay in the
   target collection.
 - **Update in place**: matching events are overwritten at their existing href
   instead of being duplicated.
 - **Idempotent**: a run against unchanged sources writes nothing.
-- **Config in TOML**: no environment variables; secrets live in the config
-  file, which can be supplied through systemd credentials.
 
 ## Usage
 
@@ -18,8 +15,7 @@ uv sync
 uv run calendar-sync --config config.toml
 ```
 
-CLI options: `--config PATH` (required), `--only NAME` (repeatable),
-`--dry-run`, `-v`/`--verbose`.
+CLI options: `--config PATH` (required), `--only NAME` (repeatable), `--dry-run`, `-v`/`--verbose`.
 
 ### Configuration
 
@@ -59,7 +55,6 @@ Events with `STATUS:CANCELLED` are skipped. Recurrence overrides
 {
   inputs.calendar-sync.url = "git+ssh://git@github.com/pedorich-n/calendar-sync?ref=refs/heads/main";
 
-  # NixOS configuration:
   imports = [ inputs.calendar-sync.nixosModules.default ];
 
   services.calendar-sync = {
