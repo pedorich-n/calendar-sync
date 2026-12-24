@@ -1,4 +1,6 @@
-{ package }:
+{
+  package,
+}:
 {
   config,
   lib,

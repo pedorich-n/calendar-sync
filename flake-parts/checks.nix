@@ -1,7 +1,13 @@
-{ inputs, ... }:
+{
+  inputs,
+  ...
+}:
 {
   perSystem =
-    { pkgs, ... }:
+    {
+      pkgs,
+      ...
+    }:
     let
       uv-workspace = import ../nix/uv-workspace.nix {
         inherit pkgs;

@@ -1,4 +1,7 @@
-{ inputs, ... }:
+{
+  inputs,
+  ...
+}:
 {
   imports = [
     inputs.flake-parts.flakeModules.partitions
@@ -12,7 +15,10 @@
       ];
 
       perSystem =
-        { config, ... }:
+        {
+          config,
+          ...
+        }:
         {
           treefmt.config = {
             projectRoot = ../.;
